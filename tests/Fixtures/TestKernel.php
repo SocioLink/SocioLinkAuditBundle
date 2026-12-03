@@ -37,7 +37,8 @@
 	 *   - « test »          : fournisseur d'auteur de l'application (TestActorProvider), exclusion de Journal ;
 	 *   - « default_actor » : aucun fournisseur d'application, donc celui par défaut ;
 	 *   - « prefixed »      : préfixe de route, sécurité et taille de page personnalisés ;
-	 *   - « state_chain »   : API Platform sans use_symfony_listeners (chaîne de providers native, sécurité comprise).
+	 *   - « state_chain »   : API Platform sans use_symfony_listeners (chaîne de providers native, sécurité comprise) ;
+	 *   - « app_resources » : projet avec sa propre ressource dans src/ApiResource, sans api_platform.mapping.paths.
 	 */
 	final class TestKernel extends BaseKernel {
 		use MicroKernelTrait;
@@ -54,8 +55,12 @@
 			yield new SocioLinkAuditBundle();
 		}
 
+		/**
+		 * Racine du projet ; variante « app_resources » : une application de test qui range une ressource dans son
+		 * src/ApiResource (chemin par défaut d'API Platform).
+		 */
 		public function getProjectDir(): string {
-			return dirname(__DIR__, 2);
+			return $this->environment === 'app_resources' ? __DIR__ . '/App' : dirname(__DIR__, 2);
 		}
 
 		public function getCacheDir(): string {

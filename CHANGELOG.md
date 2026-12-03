@@ -8,6 +8,15 @@ Les ruptures de compatibilité sont signalées par **⚠ Rupture**.
 
 ## [Non publié]
 
+## [1.0.1] — 2026-12-03
+
+### Corrigé
+
+- **Ressources de l'application conservées** : le bundle n'ajoute plus son dossier à `api_platform.mapping.paths`. Une
+  liste non vide faisait abandonner à API Platform ses chemins par défaut (`src/ApiResource`, `src/Entity` du projet) :
+  toutes les ressources d'une application qui ne déclarait pas ces chemins disparaissaient. API Platform découvre seul la
+  ressource du bundle. Test de non-régression : `ApplicationResourcesTest`.
+
 ## [1.0.0] — 2026-12-04
 
 Première version. Suite de tests passée sur SQLite et sur PostgreSQL 18 (`AUDIT_TEST_DATABASE_URL`).

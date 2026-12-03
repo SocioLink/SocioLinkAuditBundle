@@ -50,7 +50,8 @@ return [
 ];
 ```
 
-Le bundle déclare tout seul sa ressource à API Platform (`api_platform.mapping.paths`) et règle `user_provider`,
+API Platform découvre seul la ressource du bundle (dossier `src/ApiResource` de chaque bundle) : le bundle ne touche pas à
+`api_platform.mapping.paths`, et l'application garde ses chemins par défaut. Le bundle règle `user_provider`,
 `security_provider` et `extra_data_provider` de `dh_auditor` : **aucune autre configuration n'est nécessaire** pour qu'il
 fonctionne. Les routes d'API Platform sont déjà importées par l'application (`resource: .`, `type: api_platform`).
 
@@ -341,7 +342,8 @@ sociolink_audit:
 
 4. `config/packages/dh_auditor.yaml` : ne désignez ni `user_provider` ni `security_provider` (le bundle s'en charge) ;
    `viewer: false` peut rester.
-5. `src/Kernel.php` : le retrait de `ViewerController` peut disparaître (le bundle le fait quand Twig est absent).
+5. `src/Kernel.php` : le retrait de `ViewerController` reste nécessaire tant que Twig est installé (Profile l'installe pour
+   ses PDF) ; le bundle ne le fait que sans Twig.
 
 Rien ne change dans les entités : elles restent marquées `#[Auditable]`. Le maximum de pagination est fixé par le bundle sur ses
 opérations (`max_items_per_page`), indépendamment du `pagination_maximum_items_per_page` global d'API Platform.

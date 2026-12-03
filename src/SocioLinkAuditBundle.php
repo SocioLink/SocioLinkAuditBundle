@@ -13,7 +13,7 @@
 	 * Creation Date: 03/12/2026 18:04
 	 *
 	 * Description: Point d'entrée du bundle sociolink/audit-bundle : arbre de configuration sociolink_audit, branchement de
-	 *              dh_auditor (auteur, pare-feu, données complémentaires) et d'API Platform (ressource AuditEntry), enregistrement
+	 *              dh_auditor (auteur, pare-feu, données complémentaires), enregistrement
 	 *              des services.
 	 */
 
@@ -129,9 +129,12 @@
 		}
 
 		/**
-		 * Branche auditor-bundle (fournisseurs d'auteur, de pare-feu et de données complémentaires) et déclare la ressource à
-		 * API Platform, sans que l'application ait à toucher à `dh_auditor` ni à `api_platform.mapping`. La configuration de
-		 * l'application garde la priorité : elle peut remplacer ces valeurs.
+		 * Branche auditor-bundle (fournisseurs d'auteur, de pare-feu et de données complémentaires), sans que l'application
+		 * ait à toucher à `dh_auditor`. La configuration de l'application garde la priorité : elle peut remplacer ces valeurs.
+		 *
+		 * Rien n'est ajouté à `api_platform.mapping.paths` : API Platform découvre seul le dossier src/ApiResource de chaque
+		 * bundle, et une liste non vide lui fait abandonner les chemins par défaut de l'application (défaut de la 1.0.0 :
+		 * toutes ses ressources disparaissaient).
 		 */
 		public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void {
 			if ($builder->hasExtension('dh_auditor')) {
@@ -140,10 +143,6 @@
 					'security_provider' => AuditSecurityProvider::class,
 					'extra_data_provider' => AuditExtraDataProvider::class,
 				]);
-			}
-
-			if ($builder->hasExtension('api_platform')) {
-				$container->extension('api_platform', ['mapping' => ['paths' => [__DIR__ . '/ApiResource']]]);
 			}
 		}
 
