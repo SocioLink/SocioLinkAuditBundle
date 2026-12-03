@@ -1,0 +1,67 @@
+{
+  "name": "sociolink/audit-bundle",
+  "description": "Expose en lecture seule, par API Platform, l'historique enregistré par damienharper/auditor : ressource AuditEntry, catalogue calculé des entités auditées, auteur enregistré explicitement et champs sensibles masqués.",
+  "type": "symfony-bundle",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Xavier KONGOLO",
+      "email": "xsompwe@gmail.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.5",
+    "api-platform/metadata": "^5.0",
+    "api-platform/openapi": "^5.0",
+    "api-platform/state": "^5.0",
+    "api-platform/symfony": "^5.0",
+    "damienharper/auditor-bundle": "^7.2",
+    "doctrine/dbal": "^4.0",
+    "doctrine/orm": "^3.5",
+    "symfony/config": "^8.0",
+    "symfony/console": "^8.0",
+    "symfony/dependency-injection": "^8.0",
+    "symfony/event-dispatcher": "^8.0",
+    "symfony/expression-language": "^8.0",
+    "symfony/http-foundation": "^8.0",
+    "symfony/http-kernel": "^8.0",
+    "symfony/security-bundle": "^8.0",
+    "symfony/security-core": "^8.0",
+    "symfony/uid": "^8.0"
+  },
+  "require-dev": {
+    "ext-pdo_sqlite": "*",
+    "api-platform/doctrine-orm": "^5.0",
+    "doctrine/doctrine-bundle": "^2.13 || ^3.0",
+    "phpstan/phpstan": "^2.1.30",
+    "phpstan/phpstan-symfony": "^2.0",
+    "phpunit/phpunit": "^11.0",
+    "symfony/framework-bundle": "^8.0",
+    "symfony/yaml": "^8.0"
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse --memory-limit=1G",
+    "check": ["@analyse", "@test"]
+  },
+  "autoload": {
+    "psr-4": {
+      "SocioLink\\AuditBundle\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SocioLink\\AuditBundle\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

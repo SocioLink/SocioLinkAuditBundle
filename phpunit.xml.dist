@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * Copyright (c) 2026, SocioLINK SAS.
+ * All rights reserved.
+ *
+ * This source code is proprietary and confidential.
+ * Unauthorized copying, distribution, modification, publication,
+ * or use of this source code, in whole or in part, is strictly prohibited
+ * without the prior written authorization of the copyright owner.
+ *
+ * Author: Xavier KONGOLO <xsompwe@gmail.com>
+ * Creation Date: 03/12/2026 17:54
+ *
+ * Description: Configuration PHPUnit du bundle : suite unique (tests/Unit et tests/Functional), amorçage tests/bootstrap.php.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true">
+    <testsuites>
+        <testsuite name="SocioLink Audit Bundle">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>
